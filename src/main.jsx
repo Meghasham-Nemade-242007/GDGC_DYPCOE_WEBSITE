@@ -1,73 +1,22 @@
-import { StrictMode, useEffect } from "react";
-import { createRoot } from "react-dom/client";
-import {
-    BrowserRouter,
-    Navigate,
-    Route,
-    Routes,
-    useLocation,
-} from "react-router-dom";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 
 import "./index.css";
-import App from "./App.jsx";
-import Home from "./pages/Home";
-import Tech from "./pages/Tech";
-import NonTech from "./pages/NonTech";
-import AllEvents from "./pages/AllEventsPage";
-import AboutUs from "./pages/AboutUs";
-import EventRegistration from "./pages/EventRegistration";
+import AppRoutes, { preloadRoute } from "./routes.jsx";
 
-import { ScrollProvider } from "./context/ScrollContext";
-
-function ScrollToTop() {
-    const { pathname } = useLocation();
-    const { hash } = useLocation();
-
-    useEffect(() => {
-        if (hash) {
-            const id = hash.replace("#", "");
-            setTimeout(() => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.scrollIntoView({ behavior: "smooth" });
-                } else {
-                    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-                }
-            }, 0);
-        } else {
-            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-        }
-    }, [pathname, hash]);
-
-    return null;
-}
-
-createRoot(document.getElementById("root")).render(
+const app = (
     <StrictMode>
         <BrowserRouter>
-            <ScrollProvider>
-                <ScrollToTop />
-                <Routes>
-                    <Route path="/" element={<App />}>
-                        <Route index element={<Home />} />
-                        <Route
-                            path="/teams/tech/:teamParam"
-                            element={<Tech />}
-                        />
-                        <Route
-                            path="/teams/nonTech/:teamParam"
-                            element={<NonTech />}
-                        />
-                        <Route path="allEvents" element={<AllEvents />} />{" "}
-                        <Route
-                            path="event-registration"
-                            element={<EventRegistration />}
-                        />{" "}
-                        <Route path="about" element={<AboutUs />} />
-                        <Route path="*" element={<Navigate to="/" replace />} />
-                    </Route>
-                </Routes>
-            </ScrollProvider>
+            <AppRoutes />
         </BrowserRouter>
-    </StrictMode>,
+    </StrictMode>
 );
+
+// Production pages are prerendered (scripts/prerender.mjs), so React hydrates the HTML that is
+// already on screen. The dev server serves an empty #root, which is rendered from scratch.
+const root = document.getElementById("root");
+if (root.firstElementChild) {
+    // Load this page's code first so hydration can reuse the prerendered HTML in one pass.
+    preloadRoute(location.pathname).catch(() => {}).then(() => hydrateRoot(root, app));
+} else createRoot(root).render(app);

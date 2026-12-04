@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 function DomainNavigation({ domains, activeDomainId, basePath, categoryName }) {
     return (
-        <div className="sticky top-14 lg:top-10 z-40 bg-background border-b border-border py-3">
+        <div className="sticky top-[64px] z-30 bg-background/90 backdrop-blur border-b border-border py-3">
             <div className="max-w-7xl mx-auto px-4 lg:px-6 mb-3">
                 <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
                     {categoryName}
@@ -16,7 +16,7 @@ function DomainNavigation({ domains, activeDomainId, basePath, categoryName }) {
                             key={domain.id}
                             to={`${basePath}/${domain.id}`}
                             className={`
-                                flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium
+                                relative flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium
                                 whitespace-nowrap transition-all duration-200
                                 ${
                                     activeDomainId === domain.id
@@ -33,12 +33,12 @@ function DomainNavigation({ domains, activeDomainId, basePath, categoryName }) {
                                     : {}
                             }
                         >
-                            <span className="text-lg">
+                            <span className="text-lg" aria-hidden="true">
                                 {domain.icon && (
                                     <domain.icon className="w-5 h-5" />
                                 )}
                             </span>
-                            <span className="hidden sm:inline">
+                            <span className="sr-only sm:not-sr-only">
                                 {domain.shortName}
                             </span>
                         </Link>
