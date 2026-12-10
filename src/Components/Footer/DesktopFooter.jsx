@@ -161,7 +161,7 @@ export default function DesktopFooter() {
                                 </li>
                                 <li>
                                     <Link
-                                        to="/#footer"
+                                        to="/contact"
                                         className="hover:text-white"
                                     >
                                         Contact
