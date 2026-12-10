@@ -1,13 +1,40 @@
-import { Navigate, useParams } from "react-router-dom";
-import DomainPageLayout from "@/Components/Domains/DomainPageLayout";
-import { getTechDomainsList, getTechDomainById } from "@/data/domains";
-import NotFound from "./NotFound";
+import React, { useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import DomainPageLayout from "@/Components/Domains/DomainPageLayout.jsx";
+import {
+    getTechDomainsList,
+    getTechDomainById,
+    getDefaultTechDomain,
+} from "@/data/domains";
 
-/** /teams/tech/:teamParam. The bare /teams/tech goes to the team index; an unknown team is a 404. */
-export default function Tech() {
+function Tech() {
     const { teamParam } = useParams();
-    if (!teamParam) return <Navigate to="/teams" replace />;
-    const activeDomain = getTechDomainById(teamParam);
-    if (!activeDomain) return <NotFound />;
-    return <DomainPageLayout domains={getTechDomainsList()} activeDomain={activeDomain} basePath="/teams/tech" categoryName="Tech teams" />;
+    const navigate = useNavigate();
+    const domains = getTechDomainsList();
+
+    // Get the active domain based on URL param, or default to first domain
+    const activeDomain = teamParam
+        ? getTechDomainById(teamParam)
+        : getDefaultTechDomain();
+
+    // Redirect to default domain if no param or invalid param
+    useEffect(() => {
+        if (!teamParam || !getTechDomainById(teamParam)) {
+            navigate(`/teams/tech/${getDefaultTechDomain().id}`, {
+                replace: true,
+            });
+        }
+    }, [teamParam, navigate]);
+
+    return (
+        <DomainPageLayout
+            domains={domains}
+            activeDomain={activeDomain}
+            basePath="/teams/tech"
+            categoryName="Tech Domains"
+            categoryType="tech"
+        />
+    );
 }
+
+export default Tech;

@@ -1,83 +1,31 @@
-import { Suspense, useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import React, { useState } from "react";
+import { Outlet } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
-import BracketNav from "./Components/Nav/BracketNav";
-import ClosingFooter from "./Components/Footer/ClosingFooter";
-import Seo from "./Components/Seo";
-import Boot from "./Components/Boot/Boot";
-import { FragmentsProvider } from "./Components/Fragments/Fragments";
-import { HeadingReveal, ScrollProgress } from "./Components/Motion/Motion";
-import { useFragments } from "./Components/Fragments/context";
+import NavBar from "./Components/NavBar/NavBar";
+import SplashScreen from "./Components/SplashScreen/SplashScreen";
+import Footer from "./Components/Footer/Footer";
 import { useScrollContext } from "./context/ScrollContext";
-import { canHover, prefersReducedMotion } from "./lib/tier";
-import "./styles/shell.css";
+import CursorMultifollow from "./Components/ui/motion-cursor-multifollow";
 
-function Shortcuts() {
-    const { find } = useFragments();
-    useEffect(() => {
-        // Console recruiter + red fragment.
-        window.gdgc = Object.freeze({ fragment: () => { find("red"); return "Red fragment found. Three to go."; } });
-        console.log(
-            "%c< >%c  You read source. The Web team wants you.\n%cRun gdgc.fragment() to collect a hidden fragment.",
-            "color:#4285F4;font:700 20px monospace", "font:600 13px sans-serif", "color:#6B7080;font:12px monospace"
-        );
-        // X toggles X-ray mode (component outlines).
-        const onKey = (e) => {
-            const tag = e.target?.tagName;
-            if (tag === "INPUT" || tag === "TEXTAREA" || e.target?.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
-            if (e.key === "x" || e.key === "X") document.documentElement.classList.toggle("xray");
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [find]);
-    return null;
-}
+function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const { footerRef } = useScrollContext();
 
-function SmoothScroll() {
-    useEffect(() => {
-        if (!canHover() || prefersReducedMotion()) return;
-        let lenis, raf = 0, alive = true;
-        import("lenis").then(({ default: Lenis }) => {
-            if (!alive) return;
-            lenis = new Lenis({ lerp: 0.12, anchors: true });
-            window.__lenis = lenis;
-            if (document.documentElement.classList.contains("is-booting")) lenis.stop();
-            const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
-            raf = requestAnimationFrame(loop);
-        });
-        return () => { alive = false; cancelAnimationFrame(raf); lenis?.destroy(); delete window.__lenis; };
-    }, []);
-    return null;
-}
+  if (showSplash) {
+    return <SplashScreen onFinish={() => setShowSplash(false)} />;
+  }
 
-function PageFallback() {
-    return <div className="page-fallback" aria-busy="true"><span className="t-mono">loading…</span></div>;
+  return (
+    <CursorMultifollow>
+      <NavBar />
+      <main>
+        <Outlet />
+      </main>
+      <div ref={footerRef} id="footer">
+        <Footer />
+      </div>
+      <Analytics />
+    </CursorMultifollow>
+  );
 }
-
-export default function App() {
-    const { footerRef } = useScrollContext();
-    // Remount the nav on every navigation (including browser back/forward) so menus, sheets
-    // and the search palette never survive a page change.
-    const { key, pathname } = useLocation();
-    return (
-        <FragmentsProvider>
-            <Seo />
-            {pathname === "/" && <Boot />}
-            <a className="skip-link" href="#main">Skip to content</a>
-            <BracketNav key={key} />
-            <main id="main">
-                <Suspense fallback={<PageFallback />}>
-                    <Outlet />
-                </Suspense>
-            </main>
-            <div ref={footerRef} id="footer">
-                <ClosingFooter />
-            </div>
-            <ScrollProgress />
-            <HeadingReveal />
-            <Shortcuts />
-            <SmoothScroll />
-            <Analytics />
-        </FragmentsProvider>
-    );
-}
+export default App;

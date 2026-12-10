@@ -1,29 +1,48 @@
-import React, { useEffect } from "react";
+import React from "react";
 import DomainNavigation from "./DomainNavigation.jsx";
-import TeamPage from "@/Components/Teams/TeamPage";
-import { ALL_DOMAINS } from "@/data/site";
+import DomainInfo from "./DomainInfo.jsx";
+import DomainTeam from "./DomainTeam.jsx";
 
-function DomainPageLayout({ domains, activeDomain, basePath, categoryName }) {
-    useEffect(() => {
-        // Remember that a team page was visited (used by the chapter's small easter-egg hunt).
-        try { sessionStorage.setItem("gdgc-visited-team", "1"); } catch { /* storage unavailable */ }
-    }, []);
-
+function DomainPageLayout({
+    domains,
+    activeDomain,
+    basePath,
+    categoryName,
+}) {
     if (!activeDomain) {
         return (
-            <div className="min-h-screen bg-background pt-[64px]">
+            <div className="min-h-screen bg-background">
                 <div className="flex items-center justify-center min-h-100 text-muted-foreground">
-                    <p>Loading team…</p>
+                    <p>Loading domain information...</p>
                 </div>
             </div>
         );
     }
 
-    const domain = ALL_DOMAINS.find((d) => d.id === activeDomain.id) || activeDomain;
     return (
-        <div className="min-h-screen bg-background pt-[64px]">
-            <DomainNavigation domains={domains} activeDomainId={activeDomain.id} basePath={basePath} categoryName={categoryName} />
-            <TeamPage key={domain.id} domain={domain} />
+        <div className="min-h-screen bg-background">
+            {/* Secondary Navigation */}
+            <DomainNavigation
+                domains={domains}
+                activeDomainId={activeDomain.id}
+                basePath={basePath}
+                categoryName={categoryName}
+            />
+
+            {/* Domain Content */}
+            <div
+                className="max-w-7xl mx-auto px-4 lg:px-6 py-8 lg:py-12 animate-in fade-in slide-in-from-bottom-2 duration-300"
+                key={activeDomain.id}
+            >
+                {/* Domain Header Info */}
+                <DomainInfo domain={activeDomain} />
+
+                {/* Team Section (Only Leads and Members with ProfileCards) */}
+                <DomainTeam
+                    team={activeDomain.team}
+                    domainColor={activeDomain.color}
+                />
+            </div>
         </div>
     );
 }
