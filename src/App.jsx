@@ -6,6 +6,7 @@ import NavBar from "./Components/NavBar/NavBar";
 import SplashScreen from "./Components/SplashScreen/SplashScreen";
 import Footer from "./Components/Footer/Footer";
 import { useScrollContext } from "./context/ScrollContext";
+import { IntroContext } from "./context/IntroContext";
 import CursorMultifollow from "./Components/ui/motion-cursor-multifollow";
 
 function App() {
@@ -52,7 +53,9 @@ function App() {
         <CursorMultifollow>
           <NavBar />
           <main>
-            <Outlet />
+            <IntroContext.Provider value={!showSplash || revealHome}>
+              <Outlet />
+            </IntroContext.Provider>
           </main>
           <div ref={footerRef} id="footer">
             <Footer />
