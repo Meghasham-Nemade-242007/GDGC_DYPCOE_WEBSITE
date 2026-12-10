@@ -4,6 +4,7 @@ import WhoWeAre from "@/Components/WhoWeAre/WhoWeAre.jsx";
 import EventsSectionContainer from "@/Components/EventsSection/EventsSectionContainer.jsx";
 import TeamLanyardSection from "@/Components/TeamSection/TeamLanyardSection.jsx";
 import FaqSection from "@/Components/FAQSection/FaqSection.jsx";
+import JoinCommunityBanner from "@/Components/Footer/JoinCommunityBanner.jsx";
 import { useScrollContext } from "@/context/ScrollContext";
 
 function Home() {
@@ -18,6 +19,7 @@ function Home() {
             </div>
             <TeamLanyardSection />
             <FaqSection />
+            <JoinCommunityBanner />
         </>
     );
 }

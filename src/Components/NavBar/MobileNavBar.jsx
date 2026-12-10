@@ -85,7 +85,7 @@ function MobileSubLink({ to, children, onNavigate }) {
 
 function MobileNavBar() {
     const [open, setOpen] = useState(false);
-    const { scrollToTop, scrollToFooter } = useScrollContext();
+    const { scrollToTop, scrollToEvents, scrollToFooter } = useScrollContext();
     const location = useLocation();
     const isHome = location.pathname === "/";
 
@@ -101,13 +101,6 @@ function MobileNavBar() {
     const handleLogoClick = (e) => {
         handleHomeClick(e);
         closeMenu();
-    };
-
-    const handleContactClick = (e) => {
-        if (isHome) {
-            e.preventDefault();
-            scrollToFooter();
-        }
     };
 
     return (
@@ -228,11 +221,7 @@ function MobileNavBar() {
                         >
                             Events
                         </MobileNavLink>
-                        <MobileNavLink
-                            to={isHome ? "/" : "/#footer"}
-                            onNavigate={closeMenu}
-                            onClick={handleContactClick}
-                        >
+                        <MobileNavLink to="/contact" onNavigate={closeMenu}>
                             Contact
                         </MobileNavLink>
                         <MobileNavLink to="/about" onNavigate={closeMenu}>
