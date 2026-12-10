@@ -1,0 +1,35 @@
+/* Animations used only by the About page (src/pages/AboutUs.jsx). */
+
+@keyframes about-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.about-marquee {
+    animation: about-marquee 30s linear infinite;
+}
+.about-marquee-wrap:hover .about-marquee {
+    animation-play-state: paused;
+}
+
+@keyframes about-blink {
+    50% { opacity: 0; }
+}
+.about-blink {
+    animation: about-blink 1s steps(1) infinite;
+}
+
+@keyframes about-drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(0, -14px) rotate(14deg); }
+}
+.about-drift {
+    animation: about-drift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-marquee,
+    .about-blink,
+    .about-drift {
+        animation: none;
+    }
+}
