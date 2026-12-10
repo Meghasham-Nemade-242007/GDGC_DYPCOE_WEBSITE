@@ -85,18 +85,11 @@ function MobileSubLink({ to, children, onNavigate }) {
 
 function MobileNavBar() {
     const [open, setOpen] = useState(false);
-    const { scrollToTop, scrollToEvents, scrollToFooter } = useScrollContext();
+    const { scrollToTop, scrollToFooter } = useScrollContext();
     const location = useLocation();
     const isHome = location.pathname === "/";
 
     const closeMenu = () => setOpen(false);
-
-    const handleEventsClick = (e) => {
-        if (isHome) {
-            e.preventDefault();
-            scrollToEvents();
-        }
-    };
 
     const handleHomeClick = (e) => {
         if (isHome) {
@@ -230,9 +223,8 @@ function MobileNavBar() {
                         </Accordion>
 
                         <MobileNavLink
-                            to={isHome ? "/" : "/#events-section"}
+                            to="/events"
                             onNavigate={closeMenu}
-                            onClick={handleEventsClick}
                         >
                             Events
                         </MobileNavLink>

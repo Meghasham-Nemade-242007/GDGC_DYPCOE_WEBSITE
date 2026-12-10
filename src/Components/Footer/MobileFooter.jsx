@@ -143,7 +143,7 @@ export default function MobileFooter() {
                                     </li>
                                     <li>
                                         <Link
-                                            to="/#events-section"
+                                            to="/events"
                                             className="hover:text-white"
                                         >
                                             Events

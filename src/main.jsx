@@ -13,7 +13,7 @@ import App from "./App.jsx";
 import Home from "./pages/Home";
 import Tech from "./pages/Tech";
 import NonTech from "./pages/NonTech";
-import AllEvents from "./pages/AllEventsPage";
+import EventsPage from "./pages/EventsPage";
 import AboutUs from "./pages/AboutUs";
 import EventRegistration from "./pages/EventRegistration";
 
@@ -58,7 +58,7 @@ createRoot(document.getElementById("root")).render(
                             path="/teams/nonTech/:teamParam"
                             element={<NonTech />}
                         />
-                        <Route path="allEvents" element={<AllEvents />} />{" "}
+                        <Route path="/events" element={<EventsPage />} />{" "}
                         <Route
                             path="event-registration"
                             element={<EventRegistration />}
