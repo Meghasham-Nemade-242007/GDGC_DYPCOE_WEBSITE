@@ -151,7 +151,7 @@ export default function MobileFooter() {
                                     </li>
                                     <li>
                                         <Link
-                                            to="/#footer"
+                                            to="/contact"
                                             className="hover:text-white"
                                         >
                                             Contact

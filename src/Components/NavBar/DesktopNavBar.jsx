@@ -101,7 +101,7 @@ function ListItem({ className, title, children, href, ...props }) {
 }
 
 function DesktopNavBar() {
-    const { scrollToTop, scrollToEvents, scrollToFooter } = useScrollContext();
+    const { scrollToTop, scrollToEvents } = useScrollContext();
     const location = useLocation();
     const isHome = location.pathname === "/";
 
@@ -116,13 +116,6 @@ function DesktopNavBar() {
         if (isHome) {
             e.preventDefault();
             scrollToEvents();
-        }
-    };
-
-    const handleContactClick = (e) => {
-        if (isHome) {
-            e.preventDefault();
-            scrollToFooter();
         }
     };
 
@@ -219,10 +212,7 @@ function DesktopNavBar() {
                             asChild
                             className={navigationMenuTriggerStyle()}
                         >
-                            <Link
-                                to={isHome ? "/" : "/#footer"}
-                                onClick={handleContactClick}
-                            >
+                            <Link to="/contact">
                                 Contact
                             </Link>
                         </NavigationMenuLink>

@@ -15,6 +15,7 @@ import Tech from "./pages/Tech";
 import NonTech from "./pages/NonTech";
 import AllEvents from "./pages/AllEventsPage";
 import AboutUs from "./pages/AboutUs";
+import Contact from "./pages/Contact";
 import EventRegistration from "./pages/EventRegistration";
 
 import { ScrollProvider } from "./context/ScrollContext";
@@ -64,6 +65,7 @@ createRoot(document.getElementById("root")).render(
                             element={<EventRegistration />}
                         />{" "}
                         <Route path="about" element={<AboutUs />} />
+                        <Route path="contact" element={<Contact />} />
                         <Route path="*" element={<Navigate to="/" replace />} />
                     </Route>
                 </Routes>
