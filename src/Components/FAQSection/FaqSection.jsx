@@ -316,7 +316,7 @@ export default function FaqSection() {
 
               <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-slate-700">
                 <Link
-                  to="/allEvents"
+                  to="/events"
                   className="inline-flex items-center gap-0.5 hover:text-[#4285F4] transition-colors"
                 >
                   Events <ArrowUpRight className="h-3.5 w-3.5" />

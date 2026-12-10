@@ -100,7 +100,7 @@ function EventsDesktop() {
                     asChild
                     className="rounded-full bg-linear-to-r from-emerald-300 to-green-400 px-6 py-6 text-base font-semibold text-black shadow-[3px_3px_0_0_#111] hover:from-emerald-400 hover:to-green-500"
                 >
-                    <Link to="/allEvents">🎉 View All Events</Link>
+                    <Link to="/events">🎉 View All Events</Link>
                 </Button>
             </div>
         </section>

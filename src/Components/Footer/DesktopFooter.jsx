@@ -153,7 +153,7 @@ export default function DesktopFooter() {
                                 </li>
                                 <li>
                                     <Link
-                                        to="/#events-section"
+                                        to="/events"
                                         className="hover:text-white"
                                     >
                                         Events
