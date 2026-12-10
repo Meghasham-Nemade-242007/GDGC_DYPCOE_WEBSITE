@@ -57,10 +57,18 @@ export default function MobileFooter() {
                     <span>DYPCOE Pune, India</span>
                 </div>
 
+                <a
+                    href="mailto:dsc.dypcoe@gmail.com"
+                    className="mt-2 flex items-center gap-2 text-sm text-white/80 hover:text-white transition"
+                >
+                    <Mail className="h-4 w-4 shrink-0" />
+                    <span>dsc.dypcoe@gmail.com</span>
+                </a>
+
                 {/* Social */}
                 <div className="mt-6 flex items-center gap-3">
                     <a
-                        href="/"
+                        href="https://www.instagram.com/gdgc.dypcoe/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition"
@@ -69,7 +77,7 @@ export default function MobileFooter() {
                         <Instagram className="h-5 w-5" />
                     </a>
                     <a
-                        href="/"
+                        href="https://www.linkedin.com/company/dsc-dypcoe/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition"
@@ -78,7 +86,7 @@ export default function MobileFooter() {
                         <Linkedin className="h-5 w-5" />
                     </a>
                     <a
-                        href="/"
+                        href="https://www.facebook.com/dsc.dypcoe/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition"
@@ -87,16 +95,16 @@ export default function MobileFooter() {
                         <Facebook className="h-5 w-5" />
                     </a>
                     <a
-                        href="/"
+                        href="https://x.com/GDSC_DYPCOE"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition"
-                        aria-label="Twitter"
+                        aria-label="X (Twitter)"
                     >
                         <Twitter className="h-5 w-5" />
                     </a>
                     <a
-                        href="/"
+                        href="https://github.com/DSC-DYPCOE"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition"
@@ -105,9 +113,7 @@ export default function MobileFooter() {
                         <Github className="h-5 w-5" />
                     </a>
                     <a
-                        href="/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="mailto:dsc.dypcoe@gmail.com"
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 hover:bg-white/10 transition"
                         aria-label="Email"
                     >

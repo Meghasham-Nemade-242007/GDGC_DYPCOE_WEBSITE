@@ -3,6 +3,7 @@ import HeroSection from "@/Components/HeroSection/HeroSectionContainer.jsx";
 import WhoWeAre from "@/Components/WhoWeAre/WhoWeAre.jsx";
 import EventsSectionContainer from "@/Components/EventsSection/EventsSectionContainer.jsx";
 import TeamLanyardSection from "@/Components/TeamSection/TeamLanyardSection.jsx";
+import FaqSection from "@/Components/FAQSection/FaqSection.jsx";
 import { useScrollContext } from "@/context/ScrollContext";
 
 function Home() {
@@ -16,6 +17,7 @@ function Home() {
                 <EventsSectionContainer />
             </div>
             <TeamLanyardSection />
+            <FaqSection />
         </>
     );
 }
