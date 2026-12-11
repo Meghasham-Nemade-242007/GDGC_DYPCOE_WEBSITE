@@ -8,6 +8,7 @@ module.exports = {
     extend: {
       fontFamily: {
         fredericka: ['"Fredericka the Great"', 'cursive'],
+        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
       },
     },
   },

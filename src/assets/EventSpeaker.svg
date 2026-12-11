@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="micGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+  <!-- Mic head -->
+  <path d="M22 20 C22 14 32 14 32 20 L32 44 C32 50 22 50 22 44 Z" fill="url(#micGrad)" stroke="#000" stroke-width="2"/>
+  <!-- Mic grille lines -->
+  <g stroke="#000" stroke-width="1">
+    <line x1="24" y1="22" x2="30" y2="22"/>
+    <line x1="24" y1="26" x2="30" y2="26"/>
+    <line x1="24" y1="30" x2="30" y2="30"/>
+    <line x1="24" y1="34" x2="30" y2="34"/>
+    <line x1="24" y1="38" x2="30" y2="38"/>
+  </g>
+  <!-- Mic stand -->
+  <line x1="27" y1="44" x2="27" y2="52" stroke="#000" stroke-width="3"/>
+  <line x1="37" y1="44" x2="37" y2="52" stroke="#000" stroke-width="3"/>
+  <path d="M27 52 Q32 56 37 52" fill="none" stroke="#000" stroke-width="3"/>
+  <!-- Sound waves -->
+  <g stroke="#4285F4" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M42 32 Q46 24 50 32" stroke-linecap="round"/>
+    <path d="M44 36 Q48 28 52 36" stroke-linecap="round" opacity="0.4"/>
+    <path d="M46 40 Q50 32 54 40" stroke-linecap="round" opacity="0.2"/>
+  </g>
+  <!-- Spotlight -->
+  <ellipse cx="32" cy="58" rx="20" ry="6" fill="#FBBC04" opacity="0.3"/>
+</svg>

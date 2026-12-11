@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ticketGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="100%" stop-color="#EA4335"/>
+    </linearGradient>
+  </defs>
+  <!-- Ticket border -->
+  <rect x="6" y="6" width="52" height="52" rx="12" fill="url(#ticketGrad)" stroke="#000" stroke-width="2"/>
+  <!-- Ticket perforations top -->
+  <g stroke="#000" stroke-width="1.5">
+    <line x1="12" y1="6" x2="12" y2="9"/>
+    <line x1="20" y1="6" x2="20" y2="9"/>
+    <line x1="28" y1="6" x2="28" y2="9"/>
+    <line x1="36" y1="6" x2="36" y2="9"/>
+    <line x1="44" y1="6" x2="44" y2="9"/>
+    <line x1="12" y1="55" x2="12" y2="58"/>
+    <line x1="20" y1="55" x2="20" y2="58"/>
+    <line x1="28" y1="55" x2="28" y2="58"/>
+    <line x1="36" y1="55" x2="36" y2="58"/>
+    <line x1="44" y1="55" x2="44" y2="58"/>
+  </g>
+  <!-- Calendar icon inside ticket -->
+  <rect x="20" y="16" width="24" height="24" rx="4" fill="#fff"/>
+  <rect x="20" y="16" width="24" height="6" fill="#000"/>
+  <rect x="24" y="26" width="4" height="4" fill="#000"/>
+  <rect x="36" y="26" width="4" height="4" fill="#000"/>
+  <rect x="24" y="36" width="4" height="4" fill="#000"/>
+  <rect x="36" y="36" width="4" height="4" fill="#000"/>
+  <!-- Clock hands -->
+  <circle cx="32" cy="32" r="1.5" fill="#000"/>
+  <line x1="32" y1="32" x2="32" y2="24" stroke="#000" stroke-width="1.5"/>
+  <line x1="32" y1="32" x2="37" y2="32" stroke="#000" stroke-width="1.5"/>
+  <!-- Text placeholder lines -->
+  <rect x="22" y="42" width="20" height="3" fill="rgba(0,0,0,0.3)" rx="1"/>
+  <rect x="22" y="48" width="12" height="3" fill="rgba(0,0,0,0.2)" rx="1"/>
+</svg>
