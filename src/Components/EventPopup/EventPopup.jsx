@@ -213,9 +213,9 @@ export default function EventPopup({
                                     <h4 className="text-base font-bold text-black mb-2 uppercase tracking-wider">
                                         Event Description
                                     </h4>
-                                    <p className="text-slate-700 font-medium leading-relaxed whitespace-normal">
+                                    <pre className="font-serif text-base text-black-700 leading-relaxed whitespace-pre-wrap">
                                         {event.description}
-                                    </p>
+                                    </pre>
                                 </div>
 
                                 <div className="flex flex-wrap gap-2 mb-6">
@@ -231,49 +231,32 @@ export default function EventPopup({
 
                                 {/* Speakers / Chief Guests — above gallery */}
                                 <div
-                                    className="flex-shrink-0 w-full bg-white p-4 md:p-6 border-t-2 border-black"
+                                    className="flex-shrink-0 w-full bg-white p-2 md:p-4"
                                 >
-                                    <h3 className="text-lg font-bold text-black mb-4">
-                                        Speakers & Chief Guests
-                                    </h3>
-                                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                        <SpeakerCard
-                                            name="Rohit Kumar"
-                                            title="Web Development Lead"
-                                            bio="Full-stack developer and open-source enthusiast building scalable web applications at GDGC DYPCOE."
-                                            socials={[
-                                                { platform: "linkedin", url: "#" },
-                                                { platform: "instagram", url: "#" },
-                                                { platform: "github", url: "#" }
-                                            ]}
-                                        />
-                                        <SpeakerCard
-                                            name="Sharayu Shelke"
-                                            title="GDG Co-Organizer"
-                                            bio="Community builder and designer passionate about inclusive tech and student mentorship."
-                                            socials={[
-                                                { platform: "linkedin", url: "#" },
-                                                { platform: "instagram", url: "#" },
-                                                { platform: "twitter", url: "#" }
-                                            ]}
-                                        />
-                                        <SpeakerCard
-                                            name="Viraj Patil"
-                                            title="GDG Co-Organizer"
-                                            bio="AI/ML researcher and hackathon enthusiast focused on building intelligent prototypes."
-                                            socials={[
-                                                { platform: "linkedin", url: "#" },
-                                                { platform: "github", url: "#" },
-                                                { platform: "twitter", url: "#" }
-                                            ]}
-                                        />
-                                    </div>
+                                    {event.speakers && event.speakers.length > 0 ? (
+                                        <>
+                                            <h3 className="text-lg font-bold text-black mb-4">
+                                                Speakers & Chief Guests
+                                            </h3>
+                                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                                {event.speakers.map((speaker, idx) => (
+                                                    <SpeakerCard
+                                                        key={speaker.name + idx}
+                                                        name={speaker.name}
+                                                        title={speaker.title}
+                                                        bio={speaker.bio}
+                                                        socials={speaker.socials}
+                                                    />
+                                                ))}
+                                            </div>
+                                        </>
+                                    ) : null}
                                 </div>
 
                                 {/* Image gallery — full width below speakers */}
                                 {showGallery && (
                                     <div
-                                        className="flex-shrink-0 w-full bg-white p-4 md:p-6 h-[340px] md:h-[420px] border-t-2 border-black"
+                                        className="flex-shrink-0 w-full bg-white p-2 md:p-4 h-[340px] md:h-[420px]"
                                     >
                                         <h3 className="text-lg font-bold text-black mb-3">
                                             Event Gallery
