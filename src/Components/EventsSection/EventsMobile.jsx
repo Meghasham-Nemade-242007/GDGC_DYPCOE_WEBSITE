@@ -4,30 +4,9 @@ import leftBracket from "@/assets/EventsSectionAssets/leftBracket.svg";
 import rightBracket from "@/assets/EventsSectionAssets/rightBracket.svg";
 import wheel from "@/assets/EventsSectionAssets/wheel.svg";
 import gdgBadge from "@/assets/EventsSectionAssets/gdgBadge.svg";
-import event1 from "@/assets/EventsSectionAssets/event1.jpeg";
-import event2 from "@/assets/EventsSectionAssets/event2.jpeg";
-import event3 from "@/assets/EventsSectionAssets/event3.jpeg";
+import { pastEvents } from "@/data/events/index";
 
-const events = [
-  {
-    title: "Tech Winter Break 2024",
-    date: "14 December 2024",
-    accent: "bg-yellow-400",
-    img: event1,
-  },
-  {
-    title: "Build With AI",
-    date: "6 April 2025",
-    accent: "bg-blue-500",
-    img: event2,
-  },
-  {
-    title: "Speaker Session",
-    date: "28 December 2025",
-    accent: "bg-red-500",
-    img: event3,
-  },
-];
+const events = pastEvents.slice(0, 3);
 
 function EventsMobile() {
   return (
@@ -54,14 +33,14 @@ function EventsMobile() {
         <div className="grid w-full gap-5">
           {events.map((event) => (
             <article
-              key={event.title}
+              key={event.id}
               className="relative rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_0_#111] transition-all duration-150 hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
             >
               <div className={`h-3 w-full rounded-t-2xl ${event.accent}`} />
               <div className="relative px-4 pb-4 pt-4">
                 <div className="flex h-32 items-center justify-center rounded-xl border-2 border-black bg-slate-100 text-xs font-semibold text-slate-600">
                   <img
-                    src={event.img}
+                    src={event.image}
                     alt={event.title}
                     className="h-full w-full object-cover rounded-xl"
                   />
@@ -88,7 +67,7 @@ function EventsMobile() {
           asChild
           className="w-full rounded-full bg-linear-to-r from-emerald-300 to-green-400 px-6 py-5 text-base font-semibold text-black shadow-[3px_3px_0_0_#111] hover:from-emerald-400 hover:to-green-500"
         >
-          <Link to="/">🎉 View All Events</Link>
+          <Link to="/events">🎉 View All Events</Link>
         </Button>
       </div>
     </section>
