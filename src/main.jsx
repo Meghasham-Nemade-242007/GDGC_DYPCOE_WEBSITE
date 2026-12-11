@@ -19,6 +19,7 @@ import Contact from "./pages/Contact";
 import EventRegistration from "./pages/EventRegistration";
 
 import { ScrollProvider } from "./context/ScrollContext";
+import RouteSeo from "./Components/SEO/RouteSeo";
 
 function ScrollToTop() {
     const { pathname } = useLocation();
@@ -47,6 +48,7 @@ createRoot(document.getElementById("root")).render(
     <StrictMode>
         <BrowserRouter>
             <ScrollProvider>
+                <RouteSeo />
                 <ScrollToTop />
                 <Routes>
                     <Route path="/" element={<App />}>

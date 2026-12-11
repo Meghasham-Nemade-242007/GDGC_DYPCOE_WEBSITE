@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /event-registration
+
+Sitemap: https://www.gdgcdypcoe.tech/sitemap.xml

@@ -1,0 +1,16 @@
+{
+  "name": "GDG on Campus DYPCOE",
+  "short_name": "GDGC DYPCOE",
+  "description": "Official Google Developer Groups on Campus community at D. Y. Patil College of Engineering, Pune.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4285F4",
+  "icons": [
+    {
+      "src": "/GDG Logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
